@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap');
+
+body {
+    height: 100vh;
+    width: 100vw;
+    background-color: #111111; 
+    margin: 0rem;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    touch-action: none; 
+}
+
+#loader-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #111111;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-in-out;
+}
+
+#loader-text {
+    color: white;
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: 0.2rem;
+    opacity: 0.8;
+}
+
+#main-wrapper {
+    opacity: 0;
+    transform: translateY(30px);
+    width: 100vw;
+    height: 100vh;
+}
+
+#main-wrapper.loaded {
+    animation: loadIn 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; 
+}
+
+@keyframes loadIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+#title-text {
+    position: absolute; top: 8%; left: 50%;
+    transform: translateX(-50%); color: white;
+    font-size: 1.1rem; letter-spacing: 0.5rem;
+    text-transform: uppercase; opacity: 0.6; z-index: 10; user-select: none;
+}
+
+#counter-text {
+    position: absolute; bottom: 8%; left: 50%;
+    transform: translateX(-50%); color: white;
+    font-size: 0.9rem; letter-spacing: 0.2rem;
+    opacity: 0.5; z-index: 10; user-select: none;
+}
+
+#image-track > .image {
+    width: 40vmin; height: 56vmin;
+    object-fit: cover; object-position: 100% 50%; cursor: pointer;
+}
+
+#image-track {
+    display: flex; gap: 4vmin; position: absolute;
+    left: 50%; top: 50%; transform: translate(0%,-50%); user-select: none;
+}
+
+#fullscreen-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; 
+    z-index: 2000; display: flex; align-items: center; justify-content: center;
+}
+
+#overlay-title {
+    color: white; font-weight: 400; font-size: clamp(2rem, 4vw, 4rem);
+    letter-spacing: 1px; opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    text-shadow: 0px 4px 20px rgba(0,0,0,0.5); 
+}
+
+.side-plus {
+    position: absolute; 
+    color: white; 
+    font-weight: 300; 
+    font-size: 2rem;
+    top: 50%; 
+    transform: translateY(-50%); 
+    opacity: 0; 
+    transition: all 0.6s ease;
+    pointer-events: auto; 
+    cursor: pointer;      
+    padding: 2vmin;       
+}
+.side-plus.left { left: 15%; }
+.side-plus.right { right: 15%; }
+
+#thumbnail-container {
+    position: absolute; bottom: 4vmin; right: 4vmin;
+    display: flex; gap: 0.5vmin; height: 8vmin;
+    opacity: 0; transform: translateY(20px); transition: all 0.6s ease;
+    pointer-events: auto; 
+}
+
+.thumb {
+    height: 100%; aspect-ratio: 16/9; object-fit: cover;
+    opacity: 0.4; transition: opacity 0.3s; cursor: pointer;
+}
+.thumb.active-thumb { opacity: 1; border-bottom: 2px solid white; }
+
+#fullscreen-overlay.active #overlay-title {
+    opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.2s;
+}
+#fullscreen-overlay.active .side-plus {
+    opacity: 0.8; transition-delay: 0.4s;
+}
+#fullscreen-overlay.active #thumbnail-container {
+    opacity: 1; transform: translateY(0); transition-delay: 0.3s;
+}
+
+@media (max-width: 768px) {
+    #title-text { font-size: 0.85rem; top: 10%; }
+    #counter-text { font-size: 0.8rem; bottom: 12%; }
+    
+    #image-track { gap: 4vw; } 
+    
+    #image-track > .image { 
+        width: 50vw;   
+        height: 45vh;  
+    }
+    
+    #overlay-title { font-size: 2rem; text-align: center; padding: 0 10%; }
+    .side-plus { font-size: 1.5rem; padding: 4vmin; }
+    .side-plus.left { left: 2%; }
+    .side-plus.right { right: 2%; }
+    
+    #thumbnail-container { 
+        bottom: 6%; right: 50%; 
+        transform: translateX(50%) translateY(20px); 
+        justify-content: center;
+    }
+    #fullscreen-overlay.active #thumbnail-container { 
+        transform: translateX(50%) translateY(0); 
+    }
+}
